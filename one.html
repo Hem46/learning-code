@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verilog Operators – Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1b2141;
+    --surface: #030307;
+    --card: #181c30;
+    --border: #252a45;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --green: #69ffcd;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #8892b0;
+    --code-bg: #0a0c18;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 24px 16px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent2));
+    border-radius: 2px;
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--accent) 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .header .sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Section title */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 32px 0 14px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Table */
+  .tbl-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead tr {
+    background: #1a1f38;
+  }
+  thead th {
+    padding: 10px 14px;
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr {
+    background: var(--card);
+    transition: background 0.15s;
+  }
+  tbody tr:nth-child(even) { background: #161a2e; }
+  tbody tr:hover { background: #1e2340; }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #1e2340;
+    vertical-align: top;
+  }
+  td:last-child { border-bottom-color: transparent; }
+
+  /* Operator badge */
+  .op {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent3);
+    background: rgba(245,158,11,0.08);
+    padding: 2px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .op-name { font-weight: 500; color: var(--text); }
+  .op-desc { color: var(--muted); font-size: 12.5px; }
+  .example {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    background: var(--code-bg);
+    padding: 2px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .result {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #a78bfa;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .tag-bit { background: rgba(0,229,255,0.1); color: var(--accent); }
+  .tag-log { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .tag-rel { background: rgba(16,185,129,0.12); color: var(--green); }
+  .tag-red { background: rgba(245,158,11,0.12); color: var(--accent3); }
+  .tag-shift { background: rgba(239,68,68,0.1); color: var(--red); }
+  .tag-misc { background: rgba(148,163,184,0.1); color: #94a3b8; }
+
+  /* Note box */
+  .note-box {
+    background: rgba(0,229,255,0.05);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #b0c4d8;
+  }
+  .note-box strong { color: var(--accent); }
+
+  .warn-box {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-left: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #c5a96a;
+  }
+  .warn-box strong { color: var(--accent3); }
+
+  /* Truth table */
+  .truth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .truth-card {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .truth-card .op { margin-bottom: 6px; display: block; }
+  .truth-card .row { display: flex; justify-content: space-between; color: var(--muted); padding: 1px 0; }
+  .truth-card .row span:last-child { color: var(--green); font-weight: 700; }
+
+  /* Precedence table */
+  .prec-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+  .prec-num {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .prec-ops { font-family: 'JetBrains Mono', monospace; color: var(--accent3); font-size: 13px; flex: 1; }
+  .prec-label { font-size: 12px; color: var(--muted); }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    color: #3d4460;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    .header h1 { -webkit-text-fill-color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Verilog Operators</h1>
+  <div class="sub">Complete Quick-Reference Notes</div>
+</div>
+
+<!-- ===== 1. ARITHMETIC ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(16,185,129,0.15)">➕</div>
+  1. Arithmetic Operators
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr></thead>
+  <tbody>
+    <button>
+      <a href="file:///home/hemntttt/Desktop/html/one.html"> </a>
+      <tr><td><span class="op">+</span></td><td class="op-name">Addition</td><td><span class="example">4'b0011 + 4'b0001</span></td><td class="result">4'b0100</td></tr>
+    </button>
+    <tr><td><span class="op">-</span></td><td class="op-name">Subtraction</td><td><span class="example">4'd5 - 4'd3</span></td><td class="result">4'd2</td></tr>
+    <tr><td><span class="op">*</span></td><td class="op-name">Multiplication</td><td><span class="example">4'd3 * 4'd2</span></td><td class="result">4'd6</td></tr>
+    <tr><td><span class="op">/</span></td><td class="op-name">Division</td><td><span class="example">4'd8 / 4'd2</span></td><td class="result">4'd4</td></tr>
+    <tr><td><span class="op">%</span></td><td class="op-name">Modulus</td><td><span class="example">4'd7 % 4'd3</span></td><td class="result">4'd1</td></tr>
+    <tr><td><span class="op">**</span></td><td class="op-name">Power (Exponent)</td><td><span class="example">2 ** 3</span></td><td class="result">8</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note-box"><strong>Note:</strong> Division by zero → result is <code>X</code> (unknown). Result width = width of the widest operand.</div>
+
+<!-- ===== 2. RELATIONAL ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(16,185,129,0.12)">⚖️</div>
+  2. Relational Operators <span class="tag tag-rel">1-bit result</span>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><span class="op">&gt;</span></td><td class="op-name">Greater than</td><td><span class="example">4 &gt; 3</span></td><td class="result">1</td></tr>
+    <tr><td><span class="op">&lt;</span></td><td class="op-name">Less than</td><td><span class="example">4 &lt; 3</span></td><td class="result">0</td></tr>
+    <tr><td><span class="op">&gt;=</span></td><td class="op-name">Greater than or equal</td><td><span class="example">3 &gt;= 3</span></td><td class="result">1</td></tr>
+    <tr><td><span class="op">&lt;=</span></td><td class="op-name">Less than or equal</td><td><span class="example">2 &lt;= 3</span></td><td class="result">1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ===== 3. EQUALITY ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(124,58,237,0.12)">🟰</div>
+  3. Equality Operators
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Handles X/Z?</th><th>Example</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><span class="op">==</span></td><td class="op-name">Logical Equality</td><td><span style="color:var(--red)">No → X if X/Z present</span></td><td><span class="example">3 == 3</span></td><td class="result">1</td></tr>
+    <tr><td><span class="op">!=</span></td><td class="op-name">Logical Inequality</td><td><span style="color:var(--red)">No → X if X/Z present</span></td><td><span class="example">3 != 4</span></td><td class="result">1</td></tr>
+    <tr><td><span class="op">===</span></td><td class="op-name">Case Equality</td><td><span style="color:var(--green)">Yes — exact match</span></td><td><span class="example">4'bXX == 4'bXX</span></td><td class="result">1</td></tr>
+    <tr><td><span class="op">!==</span></td><td class="op-name">Case Inequality</td><td><span style="color:var(--green)">Yes — exact match</span></td><td><span class="example">4'bXX !== 4'b01</span></td><td class="result">1</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn-box"><strong>Key:</strong> <code>==</code> is used in synthesis (hardware). <code>===</code> is simulation-only — not synthesizable.</div>
+
+<!-- ===== 4. LOGICAL ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(124,58,237,0.15)">🔗</div>
+  4. Logical Operators <span class="tag tag-log">1-bit result</span>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><span class="op">!</span></td><td class="op-name">Logical NOT</td><td><span class="example">!1</span></td><td class="result">0</td></tr>
+    <tr><td><span class="op">&amp;&amp;</span></td><td class="op-name">Logical AND</td><td><span class="example">1 &amp;&amp; 0</span></td><td class="result">0</td></tr>
+    <tr><td><span class="op">||</span></td><td class="op-name">Logical OR</td><td><span class="example">1 || 0</span></td><td class="result">1</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note-box"><strong>Note:</strong> Logical operators treat the entire operand as a single boolean — any non-zero value = <strong>1</strong>, zero = <strong>0</strong>.</div>
+
+<!-- ===== 5. BITWISE ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(0,229,255,0.1)">⚡</div>
+  5. Bitwise Operators <span class="tag tag-bit">n-bit result</span>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Example (4-bit)</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><span class="op">~</span></td><td class="op-name">Bitwise NOT</td><td><span class="example">~4'b1010</span></td><td class="result">4'b0101</td></tr>
+    <tr><td><span class="op">&amp;</span></td><td class="op-name">Bitwise AND</td><td><span class="example">4'b1100 &amp; 4'b1010</span></td><td class="result">4'b1000</td></tr>
+    <tr><td><span class="op">|</span></td><td class="op-name">Bitwise OR</td><td><span class="example">4'b1100 | 4'b1010</span></td><td class="result">4'b1110</td></tr>
+    <tr><td><span class="op">^</span></td><td class="op-name">Bitwise XOR</td><td><span class="example">4'b1100 ^ 4'b1010</span></td><td class="result">4'b0110</td></tr>
+    <tr><td><span class="op">~^</span> or <span class="op">^~</span></td><td class="op-name">Bitwise XNOR</td><td><span class="example">4'b1100 ~^ 4'b1010</span></td><td class="result">4'b1001</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ===== 6. REDUCTION ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(245,158,11,0.12)">🔻</div>
+  6. Reduction Operators <span class="tag tag-red">1-bit result</span>
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><span class="op">&amp;</span></td><td class="op-name">Reduction AND</td><td><span class="example">&amp;4'b1111</span></td><td class="result">1</td><td class="op-desc">AND all bits</td></tr>
+    <tr><td><span class="op">~&amp;</span></td><td class="op-name">Reduction NAND</td><td><span class="example">~&amp;4'b1111</span></td><td class="result">0</td><td class="op-desc">NAND all bits</td></tr>
+    <tr><td><span class="op">|</span></td><td class="op-name">Reduction OR</td><td><span class="example">|4'b1000</span></td><td class="result">1</td><td class="op-desc">OR all bits</td></tr>
+    <tr><td><span class="op">~|</span></td><td class="op-name">Reduction NOR</td><td><span class="example">~|4'b0000</span></td><td class="result">1</td><td class="op-desc">NOR all bits</td></tr>
+    <tr><td><span class="op">^</span></td><td class="op-name">Reduction XOR</td><td><span class="example">^4'b1011</span></td><td class="result">1</td><td class="op-desc">Even parity check</td></tr>
+    <tr><td><span class="op">~^</span></td><td class="op-name">Reduction XNOR</td><td><span class="example">~^4'b1011</span></td><td class="result">0</td><td class="op-desc">Odd parity check</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note-box"><strong>Reduction vs Bitwise:</strong> Same symbol but <em>unary</em> → Reduction. <em>Binary</em> → Bitwise.<br>Example: <code>&a</code> = Reduction AND &nbsp;|&nbsp; <code>a &amp; b</code> = Bitwise AND</div>
+
+<!-- ===== 7. SHIFT ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(239,68,68,0.1)">↔️</div>
+  7. Shift Operators
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th><th>Fill bits</th></tr></thead>
+  <tbody>
+    <tr><td><span class="op">&lt;&lt;</span></td><td class="op-name">Logical Left Shift</td><td><span class="example">4'b0001 &lt;&lt; 2</span></td><td class="result">4'b0100</td><td class="op-desc">0 filled from right</td></tr>
+    <tr><td><span class="op">&gt;&gt;</span></td><td class="op-name">Logical Right Shift</td><td><span class="example">4'b1000 &gt;&gt; 2</span></td><td class="result">4'b0010</td><td class="op-desc">0 filled from left</td></tr>
+    <tr><td><span class="op">&lt;&lt;&lt;</span></td><td class="op-name">Arithmetic Left Shift</td><td><span class="example">4'sb0001 &lt;&lt;&lt; 1</span></td><td class="result">4'sb0010</td><td class="op-desc">0 filled from right</td></tr>
+    <tr><td><span class="op">&gt;&gt;&gt;</span></td><td class="op-name">Arithmetic Right Shift</td><td><span class="example">4'sb1000 &gt;&gt;&gt; 1</span></td><td class="result">4'sb1100</td><td class="op-desc">Sign-bit extended</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="warn-box"><strong>Key Difference:</strong> Arithmetic Right Shift (<code>&gt;&gt;&gt;</code>) fills with the <strong>sign bit</strong>, preserving sign for signed numbers. Logical Right Shift (<code>&gt;&gt;</code>) always fills with <strong>0</strong>.</div>
+
+<!-- ===== 8. CONDITIONAL ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(167,139,250,0.1)">❓</div>
+  8. Conditional (Ternary) Operator
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Syntax</th><th>Example</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="op">? :</span></td>
+      <td class="op-name"><code style="font-family:'JetBrains Mono';color:#94a3b8">cond ? val_if_true : val_if_false</code></td>
+      <td><span class="example">a ? b : c</span></td>
+      <td class="op-desc">If a=1 → b; else → c</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="note-box"><strong>Hardware Equivalent:</strong> A 2-to-1 MUX. <code>assign out = sel ? in1 : in0;</code></div>
+
+<!-- ===== 9. CONCATENATION ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(16,185,129,0.1)">🔗</div>
+  9. Concatenation & Replication
+</div>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Name</th><th>Example</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td><span class="op">{ , }</span></td><td class="op-name">Concatenation</td><td><span class="example">{2'b10, 2'b11}</span></td><td class="result">4'b1011</td></tr>
+    <tr><td><span class="op">{n{ }}</span></td><td class="op-name">Replication</td><td><span class="example">{3{2'b01}}</span></td><td class="result">6'b010101</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note-box"><strong>Use Cases:</strong> Concatenation for bus joining, zero extension, sign extension. Replication for padding.</div>
+
+<!-- ===== PRECEDENCE TABLE ===== -->
+<div class="section-title">
+  <div class="section-icon" style="background:rgba(0,229,255,0.08)">📊</div>
+  10. Operator Precedence (Highest → Lowest)
+</div>
+
+<div class="prec-row"><div class="prec-num" style="background:rgba(239,68,68,0.15);color:#ef4444">1</div><div class="prec-ops">! ~ (unary + -) &amp; ~&amp; | ~| ^ ~^</div><div class="prec-label">Unary / Reduction</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(245,158,11,0.15);color:#f59e0b">2</div><div class="prec-ops">**</div><div class="prec-label">Power</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(245,158,11,0.15);color:#f59e0b">3</div><div class="prec-ops">* / %</div><div class="prec-label">Multiply / Divide / Modulus</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(245,158,11,0.15);color:#f59e0b">4</div><div class="prec-ops">+ -</div><div class="prec-label">Addition / Subtraction</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(16,185,129,0.15);color:#10b981">5</div><div class="prec-ops">&lt;&lt; &gt;&gt; &lt;&lt;&lt; &gt;&gt;&gt;</div><div class="prec-label">Shift</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(16,185,129,0.15);color:#10b981">6</div><div class="prec-ops">&lt; &lt;= &gt; &gt;=</div><div class="prec-label">Relational</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(16,185,129,0.15);color:#10b981">7</div><div class="prec-ops">== != === !==</div><div class="prec-label">Equality</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(0,229,255,0.12);color:#00e5ff">8</div><div class="prec-ops">&amp;</div><div class="prec-label">Bitwise AND</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(0,229,255,0.12);color:#00e5ff">9</div><div class="prec-ops">^ ~^</div><div class="prec-label">Bitwise XOR / XNOR</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(0,229,255,0.12);color:#00e5ff">10</div><div class="prec-ops">|</div><div class="prec-label">Bitwise OR</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(124,58,237,0.15);color:#a78bfa">11</div><div class="prec-ops">&amp;&amp;</div><div class="prec-label">Logical AND</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(124,58,237,0.15);color:#a78bfa">12</div><div class="prec-ops">||</div><div class="prec-label">Logical OR</div></div>
+<div class="prec-row"><div class="prec-num" style="background:rgba(148,163,184,0.1);color:#94a3b8">13</div><div class="prec-ops">? :</div><div class="prec-label">Conditional (Lowest)</div></div>
+
+<div class="warn-box" style="margin-top:16px"><strong>Tip:</strong> When in doubt, use parentheses <code>( )</code> to make precedence explicit — always safer and more readable.</div>
+
+<div class="footer">Verilog HDL — Operators Quick Reference &nbsp;|&nbsp; All rights reserved</div>
+
+</body>
+</html>

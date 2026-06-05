@@ -1,0 +1,94 @@
+body{
+    background-color: rgb(255, 255, 255);
+}
+.req{
+    background-color: rgb(0, 0, 0);
+    color: #fff;
+    border-width: 1px;
+    padding-bottom: 10px;
+    padding-top: 10px;    font-size: larger;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-weight:bold;
+    cursor: pointer;
+    margin-right: 25px;
+    transition:0.5s;
+    border-radius: 2px;
+    vertical-align: top;
+    
+}
+.req:hover{
+    opacity: 0.5;
+    box-shadow: 0px 0px 10px 0px rgb(187, 46, 46);
+}
+.req:active{
+    opacity: 0;
+}
+.add{
+    background-color: rgb(255, 216, 20);
+    border:none;
+    border-radius: 30px;
+    padding-bottom: 10px;
+    padding-top: 10px;    font-size: larger;
+    padding-left: 20px;
+    padding-right: 20px;
+    cursor: pointer;
+    transition: background-color 0.7s;
+    margin-top: 10px;
+}
+.add:hover{
+    background-color: rgb(96, 211, 247);
+    color: rgb(0, 0, 0);
+    box-shadow: 1px 1px 10px 0px rgb(255, 251, 7);
+    padding-bottom: 10px;
+    padding-top: 10px;    font-size: larger;
+    padding-left: 50px;
+    padding-right: 50px;
+    transition: 0.5s;
+}
+.add:active{
+    opacity: 0;
+}
+.sign{
+    background-color: rgb(54, 194, 54);
+    color: rgb(255, 255, 255);
+    border: none;
+    height: 30px;
+    width: 90px;
+    font-weight: bolder;
+    cursor: pointer;
+    margin-top:px;
+    border-radius: 5px;
+}
+.sign:hover{
+    background-color: black;
+    color: #fff;
+    opacity: 0.5;
+    transition: 0.3s;
+}
+.get{
+    background-color: rgb(166, 45, 190);
+    color: #fff;
+    border-width: 0px;
+    font-size: larger;
+    height: 36px;
+    font-weight:bolder;
+    cursor: pointer;
+    margin-right: 25px;
+    transition:0.5s;
+    border-radius: 2px;
+}
+.don{
+    background-color: rgb(255, 255, 255);
+    color: #5a5959;
+    border-width: 1px;
+    font-size: larger;
+    height: 36px;
+    font-weight:bolder;
+    cursor: pointer;
+    margin-right: 25px;
+    transition:0.5s;
+    border-radius: 5px;
+    margin-top: 10px;
+    
+}
